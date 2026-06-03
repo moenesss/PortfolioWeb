@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Med Moenes Bouslimi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&family=Raleway:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FONTS — custom display faces from the PSD.
+   Drop the real font files into assetsMoenes/fonts/ with these
+   exact names (woff2). Fallbacks keep the look if a file is missing.
+   ============================================================ */
+@font-face{font-family:"Juturu";src:url("assetsMoenes/fonts/Juturu-Black.woff2") format("woff2");font-weight:900;font-display:swap;}
+@font-face{font-family:"Juturu";src:url("assetsMoenes/fonts/Juturu-Bold.woff2") format("woff2");font-weight:700;font-display:swap;}
+@font-face{font-family:"Juturu";src:url("assetsMoenes/fonts/Juturu-Semibold.woff2") format("woff2");font-weight:600;font-display:swap;}
+@font-face{font-family:"Juturu";src:url("assetsMoenes/fonts/Juturu-Regular.woff2") format("woff2");font-weight:400;font-display:swap;}
+@font-face{font-family:"CasualHuman";src:url("assetsMoenes/fonts/CasualHuman-Bold.woff2") format("woff2");font-weight:700;font-display:swap;}
+@font-face{font-family:"SuperbusyActivity";src:url("assetsMoenes/fonts/SuperbusyActivity-Regular.woff2") format("woff2");font-weight:400;font-display:swap;}
+@font-face{font-family:"KOMethlama";src:url("assetsMoenes/fonts/KOMethlama-Regular.woff2") format("woff2");font-weight:400;font-display:swap;}
+@font-face{font-family:"Boomme";src:url("assetsMoenes/fonts/Boomme-Regular.woff2") format("woff2");font-weight:400;font-display:swap;}
+@font-face{font-family:"Bitroad";src:url("assetsMoenes/fonts/Bitroad-Regular.woff2") format("woff2");font-weight:400;font-display:swap;}
+/* ===== APRÈS (✅ correct) ===== */
+@font-face {
+  font-family: "CasualHuman";
+  src: url("assetsMoenes/fonts/CasualHumanBold.woff2") format("woff2"),
+       url("assetsMoenes/fonts/CasualHumanBold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+/* ===== SUPERBUSY ACTIVITY ===== */
+@font-face {
+  font-family: "SuperbusyActivity";
+  src: url("assetsMoenes/fonts/SUPERBUSYACTIVITY-REGULAR.OTF") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ===== KO METHLAMA (Arabic) ===== */
+@font-face {
+  font-family: "KOMethlama";
+  src: url("assetsMoenes/fonts/KOMETHLAMA-REGULAR.OTF") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "KOMethlama";
+  src: url("assetsMoenes/fonts/KOMETHLAMA-BOLD.OTF") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ===== JUTURU ===== */
+@font-face {
+  font-family: "Juturu";
+  src: url("assetsMoenes/fonts/JUTURU-BLACK.OTF") format("opentype");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Juturu";
+  src: url("assetsMoenes/fonts/JUTURU-BOLD.OTF") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Juturu";
+  src: url("assetsMoenes/fonts/JUTURU-SEMIBOLD.OTF") format("opentype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Juturu";
+  src: url("assetsMoenes/fonts/JUTURU-REGULAR.OTF") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ===== BOOMME ===== */
+@font-face {
+  font-family: "Boomme";
+  src: url("assetsMoenes/fonts/BOOMME.TTF") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+:root{
+  --cream:#FFF0E4; --peach:#FFE0C5;
+  --teal:#007979;  --teal-light:#24B1B1;
+  --taupe:#BAA490; --slate:#426660; --ink:#00232F;
+  --loughaa:#B63D3D; --rayty:#FE02A7; --rayty-text:#FB38B8; --rayty-bg:#FBDB01;
+  --tunizina:#013CFB; --tunizina-text:#3B68FA; --nighttalk:#E6AEBF;
+
+  --ff-juturu:"Juturu","Arial Black",sans-serif;
+  --ff-casual:"CasualHuman","Comic Sans MS",cursive;
+  --ff-superbusy:"SuperbusyActivity","Brush Script MT",cursive;
+  --ff-arabic:"KOMethlama","Tahoma",serif;
+  --ff-boomme:"Boomme","Arial Black",sans-serif;
+  --ff-bitroad:"Bitroad",cursive;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--cream);}
+body{font-family:"Roboto",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+img{display:block;}
+a{text-decoration:none;color:inherit;}
+
+/* Scaling stage: design is locked at 1920px wide and scales down
+   proportionally so it never breaks, keeping the exact desktop look. */
+.stage{position:relative;width:100%;}
+.canvas{position:absolute;top:0;left:0;width:1920px;transform-origin:top left;}
+
+.board{position:relative;width:1920px;height:1080px;overflow:hidden;}
+.board .el{position:absolute;}        /* every PSD layer is absolutely placed */
+.txt{white-space:nowrap;}             /* titles/nav: no wrap */
+.block{white-space:normal;}           /* paragraph blocks wrap inside their width */
+.pixel-art{image-rendering:pixelated;}
+
+/* ---------- BOARD 1 : HERO ---------- */
+#b1{background:var(--cream);}
+.logo-mark{font-family:var(--ff-casual);color:var(--taupe);line-height:1;letter-spacing:.01em;}
+#b1 .nav{left:1114px;top:39px;font-family:var(--ff-juturu);font-weight:600;font-size:30px;color:var(--taupe);letter-spacing:.01em;}
+#b1 .nav a{transition:color .18s ease;}
+#b1 .nav a:hover{color:var(--teal);}
+#b1 .nav a + a{margin-left:38px;}
+#b1 .l1{left:100px;top:24px;font-size:24px;}
+#b1 .l2{left:155px;top:50px;font-size:20px;}
+#b1 .l3{left:89px;top:76px;font-size:21px;}
+#b1 .illu{left:178px;top:276px;width:173px;height:197px;}
+#b1 .aslema{left:675px;top:447px;width:561px;text-align:center;font-family:var(--ff-casual);font-size:48px;color:var(--teal-light);letter-spacing:.01em;}
+#b1 .zaretna{left:691px;top:504px;width: 560px;px;text-align:center;font-family:var(--ff-superbusy);font-size:46px;color:var(--teal);letter-spacing:.01em;}
+
+/* ---------- BOARD 2 : À PROPOS ---------- */
+#b2{background:var(--teal);}
+#b2 .bg{left:0;top:0;width:1920px;height:1080px;object-fit:cover;z-index:0;}
+#b2 .topband{left:0;top:0;width:1920px;height:338px;object-fit:cover;z-index:1;}
+#b2 .msg{left:180px;top:198px;width:626px;height:489px;z-index:2;}
+#b2 .gif{left:278px;top:194px;width:430px;height:462px;z-index:3;}
+#b2 .title{left:709px;top:222px;width:610px;z-index:4;font-family:var(--ff-superbusy);font-size:150px;line-height:1.06;color:var(--peach);letter-spacing:.01em;}
+#b2 .intro{left:462px;top:687px;width:994px;z-index:4;font-family:var(--ff-superbusy);font-size:22px;line-height:1.45;color:var(--cream);}
+
+/* ---------- BOARD 3 : SECTION DIVIDER ---------- */
+#b3{background:var(--cream);}
+#b3 .line{left:-27px;top:774px;width:2006px;height:3px;background:var(--taupe);opacity:.5;}
+#b3 .fr{left:400px;top:449px;width:1120px;text-align:center;font-family:var(--ff-casual);font-size:52px;color:var(--teal);letter-spacing:.01em;}
+#b3 .ar{left:907px;top:449px;width:615px;text-align:center;font-family:var(--ff-arabic);font-size:90px;color:var(--teal-light);direction:rtl;}
+#b3 .arrow{left:45px;top:730px;width:160px;height:79px;}
+#b3 .ava{left:19px;top:716px;width:76px;height:103px;}
+
+/* ---------- PROJECT BOARDS (4–7) shared ---------- */
+.proj-title{font-family:var(--ff-juturu);font-weight:900;font-size:150px;line-height:1;letter-spacing:.01em;}
+.proj-desc{font-family:var(--ff-juturu);font-weight:700;font-size:30px;line-height:1.5;}
+
+#b4{background:var(--cream);}
+#b4 .title{left:137px;top:139px;width:890px;color:var(--loughaa);
+  background:url("assetsMoenes/Halftone Dots Texture 3.png");background-size:cover;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:var(--loughaa);}
+#b4 .desc{left:240px;top:387px;width:787px;color:var(--slate);}
+#b4 .icon{left:20px;top:965px;width:117px;height:99px;}
+
+#b5{background:var(--rayty-bg);}
+#b5 .title{left:212px;top:142px;width:701px;color:var(--rayty);}
+#b5 .desc{left:240px;top:387px;width:1374px;color:var(--rayty-text);}
+
+#b6{background:var(--cream);}
+#b6 .title{left:239px;top:138px;width:648px;color:var(--tunizina);}
+#b6 .desc{left:240px;top:387px;width:1025px;color:var(--tunizina-text);}
+
+#b7{background:#FFF3F3;}
+#b7 .title{left:238px;top:143px;width:1111px;color:var(--nighttalk);}
+#b7 .desc{left:240px;top:387px;width:1080px;color:var(--nighttalk);}
+#b7 .tnt{left:69px;top:933px;width:143px;height:107px;opacity:.55;}
+
+/* ---------- BOARD 8 : SKILLS ---------- */
+#b8{background:var(--cream);}
+#b8 .calli{left:1168px;top:-23px;width:830px;height:572px;}
+#b8 .portrait{left:1457px;top:514px;width:461px;height:355px;}
+#b8 .title{left:84px;top:79px;width:973px;font-family:var(--ff-superbusy);font-size:100px;line-height:1.05;color:var(--teal);letter-spacing:.01em;}
+.skill-col{font-family:var(--ff-juturu);color:var(--teal-light);}
+.skill-col .h{font-weight:600;font-size:18px;margin-bottom:16px;}
+.skill-col ul{list-style:none;}
+.skill-col li{font-weight:400;font-size:15px;margin-bottom:9px;}
+#b8 .c1{left:141px;top:422px;width:416px;}
+#b8 .c2{left:579px;top:591px;width:553px;}
+
+/* ---------- BOARD 9 : CONTACT / FOOTER ---------- */
+#b9{background:var(--ink);color:var(--cream);}
+#b9 .cta{left:515px;top:173px;width:889px;font-family:var(--ff-boomme);font-size:70px;color:var(--teal);letter-spacing:.01em;}
+#b9 .cta-sub{left:714px;top:273px;width:491px;text-align:center;font-family:var(--ff-boomme);font-size:30px;line-height:1.42;color:var(--cream);letter-spacing:.01em;}
+#b9 .cta-mail{left:735px;top:427px;width:450px;text-align:center;font-family:"Poppins",sans-serif;font-size:28px;color:var(--cream);}
+#b9 .cta-mail a{transition:opacity .18s ease;}
+#b9 .cta-mail a:hover{opacity:.75;}
+
+#b9 .footlogo{left:63px;top:606px;font-family:var(--ff-casual);color:var(--cream);line-height:1.05;}
+#b9 .footlogo .a{margin-left:11px;}
+#b9 .footlogo span{display:block;font-size:21px;}
+#b9 .intro{left:65px;top:710px;width:739px;font-family:"Roboto",sans-serif;font-size:15px;line-height:1.7;color:var(--cream);}
+#b9 .sign{left:64px;top:990px;font-family:var(--ff-bitroad);font-size:26px;color:var(--cream);}
+
+#b9 .h-social{left:1022px;top:688px;font-family:"Raleway",sans-serif;font-weight:700;font-size:15px;color:var(--cream);}
+#b9 .h-contact{left:1502px;top:688px;font-family:"Raleway",sans-serif;font-weight:700;font-size:15px;color:var(--cream);}
+
+.frow{position:absolute;display:flex;align-items:center;gap:11px;font-family:"Roboto",sans-serif;font-weight:500;font-size:15px;color:var(--cream);}
+.frow.r{font-weight:400;}
+.frow a,.frow{transition:opacity .18s ease;}
+#b9 a.frow:hover{opacity:.7;}
+.frow img{width:23px;height:23px;}
+
+/* social rows: icons at x1018, labels at x1053, y 759/797/836/877/910 */
+#b9 .s1{left:1018px;top:759px;} #b9 .s2{left:1018px;top:797px;}
+#b9 .s3{left:1018px;top:836px;} #b9 .s4{left:1018px;top:875px;}
+#b9 .s5{left:1018px;top:910px;}
+/* contact rows: icons at ~x1499, y 761/810/855 */
+#b9 .k1{left:1499px;top:761px;} #b9 .k2{left:1499px;top:808px;}
+#b9 .k3{left:1499px;top:855px;}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="canvas">
+
+  <!-- ================= BOARD 1 : HERO ================= -->
+  <section class="board" id="b1">
+    <div class="el logo-mark l1">Med</div>
+    <div class="el logo-mark l2">moenes</div>
+    <div class="el logo-mark l3">bouslimi</div>
+    <nav class="el nav txt">
+      <a href="#b1" data-go="0">Accueil</a>
+      <a href="#b2" data-go="1">À propos</a>
+      <a href="#b4" data-go="3">Réalisations</a>
+      <a href="#b9" data-go="8">Contact</a>
+    </nav>
+    <img class="el illu" src="assetsMoenes/Calque 4.png" alt="Illustration">
+    <div class="el aslema txt">aslema o marhbe</div>
+    <div class="el zaretna txt">Zaretna lbarka</div>
+  </section>
+
+  <!-- ================= BOARD 2 : À PROPOS ================= -->
+  <section class="board" id="b2">
+    <img class="el bg" src="assetsMoenes/Calque 2.png" alt="">
+    <img class="el topband" src="assetsMoenes/Calque 10.png" alt="">
+    <img class="el msg" src="assetsMoenes/Message received.png" alt="">
+    <img class="el gif pixel-art" src="assetsMoenes/gitMoenes.gif" alt="Med Moenes Bouslimi">
+    <div class="el title">À propos<br>&nbsp;&nbsp;de moi</div>
+    <div class="el intro block">
+      Je m'appelle Med Moenes Bouslimi,<br>
+      j'ai 22 ans et je viens de Tunisie. Passionné par l'art,<br>
+      le storytelling et la création visuelle, j'aime raconter<br>
+      des histoires qui suscitent des émotions et donnent du sens aux images.<br><br>
+      À travers la vidéo, la photographie et le cinéma,<br>
+      je cherche à créer des projets authentiques qui inspirent,<br>
+      rapprochent les gens et laissent un impact durable. Curieux et ambitieux,<br>
+      je suis constamment à la recherche de nouvelles perspectives pour grandir,<br>
+      aussi bien comme créateur que comme personne.
+    </div>
+  </section>
+
+  <!-- ================= BOARD 3 : DIVIDER ================= -->
+  <section class="board" id="b3">
+    <div class="el line"></div>
+    <div class="el fr txt">Mon travail et mon expérience</div>
+    <div class="el ar txt">عملي وخبراتي</div>
+    <img class="el ava" src="assetsMoenes/4.png" alt="">
+    <img class="el arrow" src="assetsMoenes/Arrow 6.png" alt="">
+  </section>
+
+  <!-- ================= BOARD 4 : LOUGHAA.TN ================= -->
+  <section class="board" id="b4">
+    <h2 class="el title proj-title txt">Loughaa.tn</h2>
+    <div class="el desc proj-desc block">Fondateur.<br>Gestion de l'ensemble des activités marketing.</div>
+    <img class="el icon" src="assetsMoenes/7cee26e8-c462-4f73-bb0f-9ea438bd7608-2026-06-03.png" alt="">
+  </section>
+
+  <!-- ================= BOARD 5 : 9RAYTY.TN ================= -->
+  <section class="board" id="b5">
+    <h2 class="el title proj-title txt">9rayty.tn</h2>
+    <div class="el desc proj-desc block">
+      Co-fondateur.<br>
+      Directeur artistique.<br>
+      Création de contenu éducatif destiné aux élèves tunisiens.<br>
+      Série de vidéos éducatives sur l'IA pour les lycéens, notamment les élèves en BAC
+    </div>
+  </section>
+
+  <!-- ================= BOARD 6 : TUNIZINA ================= -->
+  <section class="board" id="b6">
+    <h2 class="el title proj-title txt">Tunizina</h2>
+    <div class="el desc proj-desc block">
+      Responsable marketing et stratégie de contenu.<br>
+      Élaboration d'un calendrier éditorial sur 90 jours.<br>
+      Promotion de produits alimentaires tunisiens en Allemagne.
+    </div>
+  </section>
+
+  <!-- ================= BOARD 7 : THE NIGHT TALK ================= -->
+  <section class="board" id="b7">
+    <h2 class="el title proj-title txt">The Night Talk</h2>
+    <div class="el desc proj-desc block">
+      Cofondateur et responsable de production.<br>
+      Projet de podcast associé à votre portfolio personnel et créatif.
+    </div>
+    <img class="el tnt" src="assetsMoenes/tnt.png" alt="">
+  </section>
+
+  <!-- ================= BOARD 8 : SKILLS ================= -->
+  <section class="board" id="b8">
+    <img class="el calli" src="assetsMoenes/thana al khdma.png" alt="">
+    <img class="el portrait pixel-art" src="assetsMoenes/2.png" alt="">
+    <div class="el title">Travail<br>créatif &amp; médias</div>
+    <div class="el skill-col c1">
+      <div class="h">Je me définis comme :</div>
+      <ul>
+        <li>Vidéaste</li><li>Photographe</li><li>Graphiste</li>
+        <li>Monteur vidéo</li><li>Créateur de contenu</li>
+      </ul>
+    </div>
+    <div class="el skill-col c2">
+      <div class="h">Mes centres d'intérêt :</div>
+      <ul>
+        <li>Cinématographie</li><li>Réalisation</li>
+        <li>Production cinématographique</li><li>Narration (storytelling)</li>
+        <li>Branding visuel</li><li>Marketing créatif</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= BOARD 9 : CONTACT / FOOTER ================= -->
+  <section class="board" id="b9">
+    <h2 class="el cta txt">Travaillons ensemble</h2>
+    <div class="el cta-sub">Vous avez un projet en tête ?<br>&nbsp;Une idée à concrétiser ?<br>N'hésitez pas à me contacter.</div>
+    <div class="el cta-mail"><a href="mailto:bouslimi.moenes@gmail.com">bouslimi.moenes@gmail.com</a></div>
+
+    <div class="el footlogo">
+      <span>Med</span><span class="a">moenes</span><span>bouslimi</span>
+    </div>
+    <div class="el intro block">Je transforme les idées en expériences visuelles marquantes. Le cinéma, la photo et le design sont mes langages pour raconter des histoires qui résonnent.</div>
+    <div class="el sign txt">l2nis yheb yekhdem</div>
+
+    <div class="el h-social txt">Nos réseaux sociaux</div>
+    <a class="frow s1" href="#"><img src="assetsMoenes/Logo-Social-Media-Facebook-Circle--Streamline-Pixel.png" class="pixel-art" alt="">Facebook</a>
+    <a class="frow s2" href="#"><img src="assetsMoenes/Logo-Social-Media-Instagram--Streamline-Pixel.png" class="pixel-art" alt="">Instagram</a>
+    <a class="frow s3" href="#"><img src="assetsMoenes/Logo-Whatapp--Streamline-Pixel.png" class="pixel-art" alt="">Whatssup</a>
+    <a class="frow s4" href="#"><img src="assetsMoenes/Logo-Social-Media-Dropbox--Streamline-Pixel.png" class="pixel-art" alt="">Behance</a>
+    <a class="frow s5" href="#"><img src="assetsMoenes/Logo-Linkedin--Streamline-Pixel.png" class="pixel-art" alt="">Linkdin</a>
+
+    <div class="el h-contact txt">Contact</div>
+    <div class="frow r k1"><img src="assetsMoenes/Map-Navigation-Pin-Location-1--Streamline-Pixel.png" class="pixel-art" alt="">Ariana&nbsp;&nbsp;soghra</div>
+    <a class="frow r k2" href="mailto:bouslimi.moenes@gmail.com"><img src="assetsMoenes/Email-Envelope-Close--Streamline-Pixel.png" class="pixel-art" alt="">bouslimi.moenes@gmail.com</a>
+    <div class="frow r k3"><img src="assetsMoenes/Vintage-Phone--Streamline-Pixel.png" class="pixel-art" alt="">99067001</div>
+  </section>
+
+  </div><!-- /canvas -->
+</div><!-- /stage -->
+
+<script>
+(function(){
+  var DESIGN_W = 1920, BOARD_H = 1080, BOARDS = 9;
+  var canvas = document.querySelector('.canvas');
+  var stage  = document.querySelector('.stage');
+  var scale = 1;
+
+  function fit(){
+    var vw = document.documentElement.clientWidth;
+    scale = Math.min(1, vw / DESIGN_W);
+    canvas.style.transform = 'scale(' + scale + ')';
+    canvas.style.left = Math.max(0, (vw - DESIGN_W * scale) / 2) + 'px';
+    stage.style.height = (BOARD_H * BOARDS * scale) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
+
+  /* nav: scroll to the correct (scaled) board top */
+  document.querySelectorAll('[data-go]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var i = parseInt(a.dataset.go, 10);
+      window.scrollTo({ top: i * BOARD_H * scale, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
