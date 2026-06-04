@@ -108,8 +108,27 @@ a{text-decoration:none;color:inherit;}
 
 /* Scaling stage: design is locked at 1920px wide and scales down
    proportionally so it never breaks, keeping the exact desktop look. */
-.stage{position:relative;width:100%;}
-.canvas{position:absolute;top:0;left:0;width:1920px;transform-origin:top left;}
+/* Vertical scaled sections (used for boards 1-2 and 8-9) */
+.stage-vert{position:relative;width:100%;overflow:hidden;}
+.canvas-v{position:absolute;top:0;left:0;width:1920px;transform-origin:top left;}
+
+/* Horizontal scroll-pin section (boards 3-7).
+   Vertical scroll inside this region drives horizontal travel via a sticky track.
+   Lives OUTSIDE the transformed canvas because position:sticky doesn't work
+   inside transform:scale parents. */
+.hpin{position:relative;height:500vh;background:var(--cream);}
+.hpin-track{position:sticky;top:0;left:0;width:100%;height:100vh;overflow:hidden;}
+.hpin-row{display:flex;width:max-content;height:100vh;will-change:transform;}
+.hpin-board{flex:0 0 100vw;width:100vw;height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.hpin-board > .board{flex-shrink:0;transform-origin:center center;will-change:transform;}
+.hpin-board[data-bg="rayty"]{background:var(--rayty-bg);}
+.hpin-board[data-bg="cream"]{background:var(--cream);}
+.hpin-board[data-bg="nighttalk"]{background:#FFF3F3;}
+
+/* Tiny progress indicator (dots) so users discover the horizontal motion */
+.hpin-dots{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:80;}
+.hpin-dots span{width:8px;height:8px;border-radius:50%;background:rgba(0,121,121,.25);transition:background .3s ease,transform .3s ease;}
+.hpin-dots span.on{background:var(--teal);transform:scale(1.35);}
 
 .board{position:relative;width:1920px;height:1080px;overflow:hidden;}
 .board .el{position:absolute;}        /* every PSD layer is absolutely placed */
@@ -134,7 +153,7 @@ a{text-decoration:none;color:inherit;}
 /* ---------- BOARD 2 : À PROPOS ---------- */
 #b2{background:var(--teal);}
 #b2 .bg{left:0;top:0;width:1920px;height:1080px;object-fit:cover;z-index:0;}
-#b2 .topband{left:0;top:0;width:1920px;height:338px;object-fit:cover;z-index:10;}
+#b2 .topband{left:0;top:0;width:1920px;height:338px;object-fit:cover;z-index:4;}
 #b2 .msg{left:180px;top:198px;width:626px;height:489px;z-index:2;}
 #b2 .gif {
     left: 150px;
@@ -195,7 +214,7 @@ a{text-decoration:none;color:inherit;}
 
 /* ---------- BOARD 9 : CONTACT / FOOTER ---------- */
 #b9{background:var(--ink);color:var(--cream);}
-#b9 .cta{left:515px;top:173px;width:889px;font-family:var(--ff-boomme);font-size:70px;color:var(--teal);letter-spacing:.01em;}
+#b9 .cta{left:620px;top:173px;width:889px;font-family:var(--ff-boomme);font-size:70px;color:var(--teal);letter-spacing:.01em;}
 #b9 .cta-sub{left:714px;top:273px;width:491px;text-align:center;font-family:var(--ff-boomme);font-size:30px;line-height:1.42;color:var(--cream);letter-spacing:.01em;}
 #b9 .cta-mail{left:735px;top:427px;width:450px;text-align:center;font-family:"Poppins",sans-serif;font-size:28px;color:var(--cream);}
 #b9 .cta-mail a{transition:opacity .18s ease;}
@@ -236,7 +255,6 @@ a{text-decoration:none;color:inherit;}
 #loader img{width:300px;height:300px;image-rendering:pixelated;animation:loadpulse 1.6s ease-in-out infinite;will-change:transform;}
 @keyframes loadpulse{0%,100%{transform:scale(.95);}50%{transform:scale(1.05);}}
 
-
 /* ---- CUSTOM CURSOR (fine-pointer devices only) ---- */
 @media (pointer:fine){ html.cursor-on, html.cursor-on *{cursor:none !important;} }
 .cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;transform:translate(-50%,-50%);opacity:0;will-change:left,top,width,height;}
@@ -244,7 +262,6 @@ a{text-decoration:none;color:inherit;}
 
 html.cursor-on .cur-dot,html.cursor-on .cur-ring{opacity:1;}
 .cur-dot.click{transform:translate(-50%,-50%) scale(.8);filter:drop-shadow(0 0 9px var(--teal-light));}
-
 /* ---- BOARD 1 scroll-out blur/dim (cinematic transition to B2) ---- */
 #b1{will-change:filter,opacity;}
 #b1::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,#00232f);opacity:var(--ov,0);pointer-events:none;z-index:50;transition:opacity .1s linear;}
@@ -265,6 +282,9 @@ html.js #b1 .aslema,html.js #b1 .zaretna{opacity:0;transform:translateY(30px);fi
 html.js #b1.revealed .aslema{transition-delay:1.2s;}
 html.js #b1.revealed .zaretna{transition-delay:1.4s;}
 html.js #b1.revealed .aslema,html.js #b1.revealed .zaretna{opacity:1;transform:translateY(0);filter:blur(0);}
+/* Letter-by-letter animation for greetings */
+html.js #b1 .aslema .ltr,html.js #b1 .zaretna .ltr{display:inline-block;opacity:0;transform:translate(var(--lx,0),var(--ly,-25px)) rotateY(-90deg);transition:opacity .5s ease,transform .8s cubic-bezier(.18,1.5,.3,1);}
+html.js #b1.revealed .aslema .ltr,html.js #b1.revealed .zaretna .ltr{opacity:1;transform:translate(0,0) rotateY(0);}
 
 /* Board 1 illu (swimmer) glow when grabbed */
 #b1 .illu,#b8 .portrait{will-change:transform;}
@@ -336,8 +356,8 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
 <div id="loader"><img src="assetsMoenes/gitMoenes.gif" alt="Chargement…"></div>
 <div class="cur-ring"></div>
 <div class="cur-dot"></div>
-<div class="stage">
-  <div class="canvas">
+<div class="stage-vert" data-stage="top">
+  <div class="canvas-v">
 
   <!-- ================= BOARD 1 : HERO ================= -->
   <section class="board" id="b1">
@@ -375,24 +395,37 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
     </div>
   </section>
 
-  <!-- ================= BOARD 3 : DIVIDER ================= -->
-  <section class="board" id="b3">
+  </div><!-- /canvas-v top -->
+</div><!-- /stage-vert top -->
+
+<!-- ============ HORIZONTAL PIN : BOARDS 3 → 7 ============ -->
+<section class="hpin" id="hpin">
+  <div class="hpin-track">
+    <div class="hpin-row" id="hpinRow">
+
+      <div class="hpin-board" data-bg="cream">
+        <!-- ================= BOARD 3 : DIVIDER ================= -->
+        <section class="board" id="b3">
     <div class="el line"></div>
     <div class="el fr txt">Mon travail et mon expérience</div>
     <div class="el ar txt">عملي وخبراتي</div>
     <img class="el ava" src="assetsMoenes/4.png" alt="">
     <img class="el arrow" src="assetsMoenes/Arrow 6.png" alt="">
   </section>
+      </div><!-- /hpin-board b3 -->
 
-  <!-- ================= BOARD 4 : LOUGHAA.TN ================= -->
-  <section class="board" id="b4">
+      <div class="hpin-board" data-bg="cream">
+        <!-- ================= BOARD 4 : LOUGHAA.TN ================= -->
+        <section class="board" id="b4">
     <h2 class="el title proj-title txt">Loughaa.tn</h2>
     <div class="el desc proj-desc block">Fondateur.<br>Gestion de l'ensemble des activités marketing.</div>
     <img class="el icon" src="assetsMoenes/7cee26e8-c462-4f73-bb0f-9ea438bd7608-2026-06-03.png" alt="">
   </section>
+      </div><!-- /hpin-board b4 -->
 
-  <!-- ================= BOARD 5 : 9RAYTY.TN ================= -->
-  <section class="board" id="b5">
+      <div class="hpin-board" data-bg="rayty">
+        <!-- ================= BOARD 5 : 9RAYTY.TN ================= -->
+        <section class="board" id="b5">
     <h2 class="el title proj-title txt">9rayty.tn</h2>
     <div class="el desc proj-desc block">
       Co-fondateur.<br>
@@ -401,9 +434,11 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
       Série de vidéos éducatives sur l'IA pour les lycéens, notamment les élèves en BAC
     </div>
   </section>
+      </div><!-- /hpin-board b5 -->
 
-  <!-- ================= BOARD 6 : TUNIZINA ================= -->
-  <section class="board" id="b6">
+      <div class="hpin-board" data-bg="cream">
+        <!-- ================= BOARD 6 : TUNIZINA ================= -->
+        <section class="board" id="b6">
     <h2 class="el title proj-title txt">Tunizina</h2>
     <div class="el desc proj-desc block">
       Responsable marketing et stratégie de contenu.<br>
@@ -411,9 +446,11 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
       Promotion de produits alimentaires tunisiens en Allemagne.
     </div>
   </section>
+      </div><!-- /hpin-board b6 -->
 
-  <!-- ================= BOARD 7 : THE NIGHT TALK ================= -->
-  <section class="board" id="b7">
+      <div class="hpin-board" data-bg="nighttalk">
+        <!-- ================= BOARD 7 : THE NIGHT TALK ================= -->
+        <section class="board" id="b7">
     <h2 class="el title proj-title txt">The Night Talk</h2>
     <div class="el desc proj-desc block">
       Cofondateur et responsable de production.<br>
@@ -421,6 +458,15 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
     </div>
     <img class="el tnt" src="assetsMoenes/tnt.png" alt="">
   </section>
+      </div><!-- /hpin-board b7 -->
+
+    </div><!-- /hpin-row -->
+  </div><!-- /hpin-track -->
+
+</section><!-- /hpin -->
+
+<div class="stage-vert" data-stage="bot">
+  <div class="canvas-v">
 
   <!-- ================= BOARD 8 : SKILLS ================= -->
   <section class="board" id="b8">
@@ -457,11 +503,11 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
     <div class="el sign txt">l2nis yheb yekhdem</div>
  
     <div class="el h-social txt">Nos réseaux sociaux</div>
-    <a class="frow s1" href="#"><img src="assetsMoenes/Logo-Social-Media-Facebook-Circle--Streamline-Pixel.png" class="pixel-art" alt="">Facebook</a>
-    <a class="frow s2" href="#"><img src="assetsMoenes/Logo-Social-Media-Instagram--Streamline-Pixel.png" class="pixel-art" alt="">Instagram</a>
-    <a class="frow s3" href="#"><img src="assetsMoenes/Logo-Whatapp--Streamline-Pixel.png" class="pixel-art" alt="">Whatssup</a>
-    <a class="frow s4" href="#"><img src="assetsMoenes/Logo-Social-Media-Dropbox--Streamline-Pixel.png" class="pixel-art" alt="">Behance</a>
-    <a class="frow s5" href="#"><img src="assetsMoenes/Logo-Linkedin--Streamline-Pixel.png" class="pixel-art" alt="">Linkdin</a>
+    <a class="frow s1" href="https://www.facebook.com/moenes.bouslimi"><img src="assetsMoenes/Logo-Social-Media-Facebook-Circle--Streamline-Pixel.png" class="pixel-art" alt="">Facebook</a>
+    <a class="frow s2" href="https://www.instagram.com/_mo2nes_/"><img src="assetsMoenes/Logo-Social-Media-Instagram--Streamline-Pixel.png" class="pixel-art" alt="">Instagram</a>
+    <a class="frow s3" href="https://wa.me/21699067001"><img src="assetsMoenes/Logo-Whatapp--Streamline-Pixel.png" class="pixel-art" alt="">Whatssup</a>
+    <a class="frow s4" href="https://www.behance.net/moenesmohamed"><img src="assetsMoenes/Logo-Social-Media-Dropbox--Streamline-Pixel.png" class="pixel-art" alt="">Behance</a>
+    <a class="frow s5" href="https://www.linkedin.com/in/bouslimi-med-moenes-27372b252/"><img src="assetsMoenes/Logo-Linkedin--Streamline-Pixel.png" class="pixel-art" alt="">Linkdin</a>
  
     <div class="el h-contact txt">Contact</div>
     <div class="frow r k1"><img src="assetsMoenes/Map-Navigation-Pin-Location-1--Streamline-Pixel.png" class="pixel-art" alt="">Ariana&nbsp;&nbsp;soghra</div>
@@ -469,41 +515,82 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
     <div class="frow r k3"><img src="assetsMoenes/Vintage-Phone--Streamline-Pixel.png" class="pixel-art" alt="">99067001</div>
   </section>
 
-  </div><!-- /canvas -->
-</div><!-- /stage -->
+  </div><!-- /canvas-v bot -->
+</div><!-- /stage-vert bot -->
 
 <script>
 (function(){
-  var DESIGN_W = 1920, BOARD_H = 1080, BOARDS = 9;
-  var canvas = document.querySelector('.canvas');
-  var stage  = document.querySelector('.stage');
+  var BOARD_W = 1920, BOARD_H = 1080;
+  var stageTop = document.querySelector('.stage-vert[data-stage="top"]');
+  var stageBot = document.querySelector('.stage-vert[data-stage="bot"]');
+  var canvasTop = stageTop.querySelector('.canvas-v');
+  var canvasBot = stageBot.querySelector('.canvas-v');
+  var hpin = document.getElementById('hpin');
+  var hpinRow = document.getElementById('hpinRow');
+  var hpinBoardWraps = document.querySelectorAll('.hpin-board');
+  var hpinBoards = document.querySelectorAll('.hpin-board > .board');
+  var dots = document.querySelectorAll('#hpinDots span');
   var boards = Array.prototype.slice.call(document.querySelectorAll('.board'));
+  var TOP_BOARDS = 2, BOT_BOARDS = 2, HPIN_BOARDS = 5;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine   = window.matchMedia('(pointer: fine)').matches;
   var mobile = window.innerWidth < 768;
   document.documentElement.classList.add('js');
 
   /* expose live scale + horizontal offset for cursor-aware drag math */
-  window.__fit = { scale: 1, left: 0 };
+  window.__fit = { scale: 1, hpinScale: 1, left: 0 };
+
   function fit(){
     var vw = document.documentElement.clientWidth;
-    var scale = Math.min(1, vw / DESIGN_W);
-    var left  = Math.max(0, (vw - DESIGN_W * scale) / 2);
-    canvas.style.transform = 'scale(' + scale + ')';
-    canvas.style.left = left + 'px';
-    stage.style.height = (BOARD_H * BOARDS * scale) + 'px';
-    window.__fit.scale = scale; window.__fit.left = left;
+    var vh = window.innerHeight;
+    var scale = Math.min(1, vw / BOARD_W);
+    var left  = Math.max(0, (vw - BOARD_W * scale) / 2);
+
+    /* top + bottom vertical canvases */
+    canvasTop.style.transform = 'scale(' + scale + ')';
+    canvasTop.style.left = left + 'px';
+    stageTop.style.height = (TOP_BOARDS * BOARD_H * scale) + 'px';
+
+    canvasBot.style.transform = 'scale(' + scale + ')';
+    canvasBot.style.left = left + 'px';
+    stageBot.style.height = (BOT_BOARDS * BOARD_H * scale) + 'px';
+
+    /* horizontal pin boards: fit each 1920x1080 board into the viewport */
+    var hScale = Math.min(vw / BOARD_W, vh / BOARD_H);
+    hpinBoards.forEach(function(b){
+      b.style.width  = BOARD_W + 'px';
+      b.style.height = BOARD_H + 'px';
+      b.style.transform = 'scale(' + hScale + ')';
+    });
+
+    window.__fit.scale = scale;
+    window.__fit.hpinScale = hScale;
+    window.__fit.left = left;
+    if (typeof onScroll === 'function') onScroll();
   }
   window.addEventListener('resize', fit);
   window.addEventListener('load', fit);
   fit();
 
-  /* nav: scroll to the correct (scaled) board top */
+  /* ---------- NAV : scroll to correct vertical Y for each board ---------- */
+  function targetY(i){
+    var s = window.__fit.scale, vh = window.innerHeight;
+    if (i <= 1){
+      return i * BOARD_H * s;                                  /* boards 1, 2 */
+    } else if (i >= 2 && i <= 6){
+      var hpinTop = hpin.offsetTop;
+      var hpinRange = hpin.offsetHeight - vh;
+      var inner = i - 2;                                       /* 0..4 within hpin */
+      return hpinTop + (inner / (HPIN_BOARDS - 1)) * hpinRange;
+    } else {
+      return stageBot.offsetTop + (i - 7) * BOARD_H * s;       /* boards 8, 9 */
+    }
+  }
   document.querySelectorAll('[data-go]').forEach(function(a){
     a.addEventListener('click', function(e){
       e.preventDefault();
       var i = parseInt(a.dataset.go, 10);
-      window.scrollTo({ top: i * BOARD_H * window.__fit.scale, behavior: 'smooth' });
+      window.scrollTo({ top: targetY(i), behavior: 'smooth' });
     });
   });
 
@@ -515,12 +602,12 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
     var wait = Math.max(0, (reduce ? 600 : 2200) - (Date.now() - loadStart));
     setTimeout(hideLoader, wait);
   });
-  setTimeout(hideLoader, reduce ? 800 : 3500); /* failsafe */
+  setTimeout(hideLoader, reduce ? 800 : 3500);
 
   try {
 
-  /* ---------- CUSTOM CURSOR (fine pointer only) ---------- */
-  if (fine && !reduce) {
+  /* ---------- CUSTOM CURSOR ---------- */
+  if (fine && !reduce){
     document.documentElement.classList.add('cursor-on');
     var dot = document.querySelector('.cur-dot'), ring = document.querySelector('.cur-ring');
     var mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
@@ -528,21 +615,23 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
     (function ring_loop(){ rx += (mx-rx)*0.18; ry += (my-ry)*0.18; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(ring_loop); })();
     document.addEventListener('mousedown', function(){ dot.classList.add('click'); });
     document.addEventListener('mouseup', function(){ dot.classList.remove('click'); });
-    var hotSel = 'a, .frow, .nav a, .illu, .portrait, [data-go]';
-    document.querySelectorAll(hotSel).forEach(function(el){
+    document.querySelectorAll('a, .frow, .nav a, .illu, .portrait, [data-go]').forEach(function(el){
       el.addEventListener('mouseenter', function(){ ring.classList.add('hot'); });
       el.addEventListener('mouseleave', function(){ ring.classList.remove('hot'); });
     });
   }
 
-  /* ---------- mouse tracking (canvas drag + parallax) ---------- */
+  /* ---------- mouse tracking ---------- */
   var mouse = { x: innerWidth/2, y: innerHeight/2 };
   window.addEventListener('mousemove', function(e){ mouse.x = e.clientX; mouse.y = e.clientY; });
 
-  /* ---------- SWIMMERS (float + click-to-grab drag) ---------- */
+  /* ---------- SWIMMERS : refactored to use the board's bounding rect ----------
+     This works regardless of which container the element lives in
+     (vertical scaled canvas OR horizontal hpin), because we measure the board's
+     on-screen rect directly. Mouse → board-local coords → translate. */
   function makeSwimmer(el, cfg){
     if (!el || reduce) return;
-    var bi = boards.indexOf(el.closest('.board'));
+    var boardEl = el.closest('.board');
     var grabbed = false, t = 0;
     var cur = {x:0,y:0,r:0,s:1}, tgt = {x:0,y:0,r:0};
     var amp = mobile ? 0.5 : 1;
@@ -554,12 +643,15 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
     function loop(){
       t += 16;
       if (grabbed){
-        var f = window.__fit;
-        var cx = (mouse.x - f.left) / f.scale;
-        var cy = (mouse.y + window.scrollY) / f.scale;
-        var baseCX = el.offsetLeft + el.offsetWidth/2;
-        var baseCY = bi*BOARD_H + el.offsetTop + el.offsetHeight/2;
-        tgt.x = cx - baseCX; tgt.y = cy - baseCY; tgt.r = 0;
+        var br = boardEl.getBoundingClientRect();
+        var bs = br.width / BOARD_W;                /* effective board scale on screen */
+        if (bs > 0){
+          var mbX = (mouse.x - br.left) / bs;
+          var mbY = (mouse.y - br.top)  / bs;
+          var ncX = el.offsetLeft + el.offsetWidth/2;
+          var ncY = el.offsetTop  + el.offsetHeight/2;
+          tgt.x = mbX - ncX; tgt.y = mbY - ncY; tgt.r = 0;
+        }
         cur.x += (tgt.x-cur.x)*0.15; cur.y += (tgt.y-cur.y)*0.15;
         cur.r += (tgt.r-cur.r)*0.12; cur.s += (cfg.grabScale-cur.s)*0.15;
       } else {
@@ -574,23 +666,31 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
     }
     requestAnimationFrame(loop);
   }
-  /* Board 1 illustration: ±60px / 4s, ±30px / 3.5s, ±5deg / 5s */
   makeSwimmer(document.querySelector('#b1 .illu'),
     { ax:60, wx:2*Math.PI/4,   ay:30, wy:2*Math.PI/3.5, ar:5, wr:2*Math.PI/5, grabScale:1.1 });
-  /* Board 8 portrait: slower / meditative */
   makeSwimmer(document.querySelector('#b8 .portrait'),
     { ax:40, wx:2*Math.PI/6,   ay:20, wy:2*Math.PI/5,   ar:3, wr:2*Math.PI/7, grabScale:1.15 });
 
   /* ---------- GREETING PARALLAX ---------- */
   if (!reduce && fine){
-    var pEls = [document.querySelector('#b1 .aslema'), document.querySelector('#b1 .zaretna')];
+    var aslemaSpans = document.querySelectorAll('#b1 .aslema .ltr');
+    var zaretnaSpans = document.querySelectorAll('#b1 .zaretna .ltr');
     window.addEventListener('mousemove', function(e){
       var dx = (e.clientX/innerWidth - .5) * 20, dy = (e.clientY/innerHeight - .5) * 20;
-      pEls.forEach(function(el,i){ if(el && el.dataset.ready) el.style.transform = 'translate('+(dx*(i?0.6:1)).toFixed(1)+'px,'+(dy*0.5).toFixed(1)+'px)'; });
+      aslemaSpans.forEach(function(span){ 
+        var px = dx, py = dy * 0.5;
+        var currentTransform = span.style.transform;
+        span.style.transform = 'translate('+px.toFixed(1)+'px,'+py.toFixed(1)+'px) ' + currentTransform.replace(/translate\([^)]*\)\s*/,'');
+      });
+      zaretnaSpans.forEach(function(span){ 
+        var px = dx * 0.6, py = dy * 0.5;
+        var currentTransform = span.style.transform;
+        span.style.transform = 'translate('+px.toFixed(1)+'px,'+py.toFixed(1)+'px) ' + currentTransform.replace(/translate\([^)]*\)\s*/,'');
+      });
     });
   }
 
-  /* ---------- SPLIT HELPERS (letters / words) ---------- */
+  /* ---------- SPLIT HELPERS ---------- */
   function splitLetters(el, cls){
     if (!el) return;
     var nodes = Array.prototype.slice.call(el.childNodes), idx = 0;
@@ -627,16 +727,19 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
   }
   var b2title = document.querySelector('#b2 .title');
   if (b2title && !reduce){ splitLetters(b2title, 'ltr'); b2title.classList.add('b2title'); }
+  var aslemaEl = document.querySelector('#b1 .aslema');
+  if (aslemaEl && !reduce){ splitLetters(aslemaEl, 'ltr'); }
+  var zaretnaEl = document.querySelector('#b1 .zaretna');
+  if (zaretnaEl && !reduce){ splitLetters(zaretnaEl, 'ltr'); }
   var b8title = document.querySelector('#b8 .title');
   if (b8title && !reduce){ splitWords(b8title, 'wd'); }
 
-  /* stagger skill items + footer items */
   document.querySelectorAll('#b8 .skill-col').forEach(function(col){
     col.querySelectorAll('li').forEach(function(li,i){ li.style.transitionDelay = (0.15*i)+'s'; });
   });
   document.querySelectorAll('#b9 .el, #b9 .frow').forEach(function(el,i){ el.style.transitionDelay = (0.08*i)+'s'; });
 
-  /* ---------- TYPEWRITER (Board 5 desc) ---------- */
+  /* ---------- TYPEWRITER (Board 5) ---------- */
   function typewriter(el){
     if (!el || el.dataset.typed) return; el.dataset.typed = '1';
     var html = el.innerHTML.replace(/<br\s*\/?>/gi, '\n');
@@ -650,7 +753,7 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
     })();
   }
 
-  /* ---------- REVEAL ON SCROLL ---------- */
+  /* ---------- REVEAL : observer for vertical boards (1,2,8,9) ---------- */
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
@@ -664,52 +767,83 @@ html.cursor-on #b9 a.frow:hover,#b9 a.frow:hover{transform:scale(1.05);filter:dr
             if(b2title)b2title.classList.add('idle');
           }, 1600);
         }
-        if (b.id === 'b5' && !reduce) typewriter(b.querySelector('.desc'));
-        if (b.id === 'b8') b.querySelectorAll('.calli, .portrait').forEach(function(){});
         io.unobserve(b);
       });
     }, { threshold: 0.28 });
-    boards.forEach(function(b){ io.observe(b); });
-  } else {
-    boards.forEach(function(b){ b.classList.add('revealed'); });
+    /* observe only boards that scroll into the viewport vertically */
+    ['#b1','#b2','#b8','#b9'].forEach(function(sel){ var el=document.querySelector(sel); if(el) io.observe(el); });
   }
-  /* idle float for static project images */
+
+  /* idle floats for project images */
   if (!reduce){
     ['#b4 .icon','#b7 .tnt','#b8 .calli'].forEach(function(sel){
       var el=document.querySelector(sel); if(el) el.classList.add('float-img');
     });
   }
 
-  /* ---------- SCROLL-LINKED : B1 blur/dim + B3 image drift ---------- */
-  var b1 = document.getElementById('b1');
-  var ava = document.querySelector('#b3 .ava'), arrow = document.querySelector('#b3 .arrow');
-  function onScroll(){
-    var s = window.__fit.scale, y = window.scrollY;
-    /* Board 1 → 2 cinematic blur + dim over ~0.8 board heights */
-    if (b1 && !reduce){
-      var p = Math.max(0, Math.min(1, y / (BOARD_H * s * 0.8)));
-      b1.style.filter = 'blur(' + (p*8).toFixed(1) + 'px)';
-      b1.style.opacity = (1 - p*0.6).toFixed(2);
-      b1.style.setProperty('--ov', p);
-      var after = b1; /* ::after opacity via inline can't set; use box-shadow proxy */
+  /* ---------- HORIZONTAL PIN : scroll → translate row + reveal current board ---------- */
+  var lastHIdx = -1;
+  function updateHpin(){
+    var y = window.scrollY;
+    var vh = window.innerHeight, vw = window.innerWidth;
+    var hpinTop = hpin.offsetTop;
+    var hpinRange = hpin.offsetHeight - vh;
+    var raw = (y - hpinTop) / hpinRange;
+    var progress = Math.max(0, Math.min(1, raw));
+    var travel = (HPIN_BOARDS - 1) * vw;
+    hpinRow.style.transform = 'translate3d(' + (-progress * travel).toFixed(1) + 'px,0,0)';
+
+    /* reveal the boards that have appeared (cumulative) */
+    var idx = Math.round(progress * (HPIN_BOARDS - 1));
+    if (idx !== lastHIdx){
+      hpinBoards.forEach(function(b, i){ if (i <= idx) b.classList.add('revealed'); });
+      if (idx === 4 && !reduce) typewriter(document.querySelector('#b5 .desc'));
+      dots.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+      lastHIdx = idx;
     }
-    /* Board 3 → 4 : avatar + arrow drift left→right with scroll progress */
+    /* board 5 typewriter triggers when it becomes the current board */
+    if (idx >= 1 && !reduce) typewriter(document.querySelector('#b5 .desc'));
+
+    /* board 3 → 4 image drift, scaled by horizontal progress within first segment */
+    var ava = document.querySelector('#b3 .ava'), arrow = document.querySelector('#b3 .arrow');
     if (ava && arrow && !reduce){
-      var b3top = 2 * BOARD_H * s;
-      var prog = Math.max(0, Math.min(1, (y - b3top) / (BOARD_H * s)));
-      var drift = prog * 1500 * 1.5;          /* 1.5x parallax */
-      var sc = 0.9 + prog * 0.2;
-      ava.style.transform   = 'translateX(' + (drift).toFixed(0) + 'px) scale(' + sc.toFixed(2) + ')';
+      var seg = Math.max(0, Math.min(1, progress * (HPIN_BOARDS - 1))); /* 0..4 */
+      var local = Math.max(0, Math.min(1, seg));                         /* visible during transition */
+      var drift = local * 1500 * 1.5;
+      var sc = 0.9 + local * 0.2;
+      ava.style.transform   = 'translateX(' + drift.toFixed(0) + 'px) scale(' + sc.toFixed(2) + ')';
       arrow.style.transform = 'translateX(' + (drift*1.05).toFixed(0) + 'px) scale(' + sc.toFixed(2) + ')';
     }
   }
+
+  /* ---------- B1 → B2 vertical scroll-out blur ---------- */
+  function updateB1(){
+    var b1 = document.getElementById('b1'); if (!b1 || reduce) return;
+    var p = Math.max(0, Math.min(1, window.scrollY / (BOARD_H * window.__fit.scale * 0.8)));
+    b1.style.filter = 'blur(' + (p*8).toFixed(1) + 'px)';
+    b1.style.opacity = (1 - p*0.6).toFixed(2);
+    b1.style.setProperty('--ov', p);
+  }
+
+  function onScroll(){ updateHpin(); updateB1(); }
   window.addEventListener('scroll', onScroll, { passive:true });
   onScroll();
 
+  /* ---------- horizontal-wheel-on-hpin → vertical scroll passthrough ----------
+     Lets trackpad/shift-wheel horizontal gestures advance the pin section. */
+  hpin.addEventListener('wheel', function(e){
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && e.deltaX !== 0){
+      window.scrollBy({ top: e.deltaX, left: 0 });
+      e.preventDefault();
+    }
+  }, { passive:false });
+
   } catch(err){ console.error('enhancement error:', err); }
 
-  /* ---------- FAILSAFE : never leave content hidden ---------- */
-  setTimeout(function(){ boards.forEach(function(b){ b.classList.add('revealed'); }); }, 3000);
+  /* ---------- FAILSAFE ---------- */
+  setTimeout(function(){
+    boards.forEach(function(b){ b.classList.add('revealed'); });
+  }, 3000);
 })();
 </script>
 </body>
